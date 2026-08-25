@@ -1,0 +1,8 @@
+[
+{
+  "directory": "/home/piggy/Projects/BAP/build",
+  "command": "/usr/sbin/c++   -std=gnu++17 -o CMakeFiles/bap.dir/src/main.cpp.o -c /home/piggy/Projects/BAP/src/main.cpp",
+  "file": "/home/piggy/Projects/BAP/src/main.cpp",
+  "output": "CMakeFiles/bap.dir/src/main.cpp.o"
+}
+]
