@@ -1,3 +1,0 @@
-/home/piggy/Projects/BAP/build/CMakeFiles/bap.dir
-/home/piggy/Projects/BAP/build/CMakeFiles/edit_cache.dir
-/home/piggy/Projects/BAP/build/CMakeFiles/rebuild_cache.dir
