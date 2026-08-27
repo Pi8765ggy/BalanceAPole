@@ -8,17 +8,17 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 find_package(SFML 3 REQUIRED COMPONENTS Graphics Window System)
 
 add_executable(bap
-    src/main.cpp
+    src/bap.cpp
     src/simulation.cpp
     src/environment.cpp
     src/simpleagent.cpp
 )
 
-add_executable(simulate
+add_executable(visualize
     src/visualize.cpp
     src/simulation.cpp
     src/environment.cpp
     src/simpleagent.cpp
 )
 
-target_link_libraries(simulate PRIVATE SFML::Graphics)
+target_link_libraries(visualize PRIVATE SFML::Graphics SFML::Window SFML::System)

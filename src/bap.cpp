@@ -56,7 +56,7 @@ int main(void) {
 
                 agent.fitness += result.reward;
 
-                if (state.simSeconds >= 3600) {
+                if (state.simSeconds >= 300) {
                     successes++;
                     break;
                 }
@@ -66,7 +66,7 @@ int main(void) {
                 break;
             }
             if (successes >= 100) {
-                std::cout << "Agent #" << count << " has survived 100 cycles for an hour each.\n";
+                std::cout << "Agent #" << count << " has survived 100 cycles for five sim minutes per cycle.\n";
                 agent.read_weights();
                 std::cout << std::endl;
                 break;
