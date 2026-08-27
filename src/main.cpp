@@ -1,5 +1,7 @@
+#include <cstdlib>
 #include <iostream>
 #include <vector>
+#include <algorithm>
 #include "environment.hpp"
 #include "simpleagent.hpp"
 #include "simulation.hpp"
@@ -27,18 +29,31 @@ int main(void) {
     Environment env;
     int count = 0;
 
+    double maxPoleAngle = 0;
+    double maxPoleAngleV = 0;
+    double maxCartPos = 0;
+    double maxCartV = 0;
+
     for (SimpleAgent& agent : population) {
         int cycles = 0;
         int successes = 0;
         while (true) {
-            SimState state = env.resetSim();
+            NormalizedState state = env.resetSim();
+            SimState simState;
             StepResult result;
             
             cycles++;
 
             while (!result.done) {
                 result = env.step(agent.decide(state));
-                state = result.state;
+                state = result.normState;
+                simState = result.physicsState;
+
+                maxPoleAngle = std::max(maxPoleAngle, std::abs(simState.poleAngle));
+                maxPoleAngleV = std::max(maxPoleAngleV, std::abs(simState.poleAngleV));
+                maxCartPos = std::max(maxCartPos, std::abs(simState.cartPos));
+                maxCartV = std::max(maxCartV, std::abs(simState.cartV));
+
                 agent.fitness += result.reward;
 
                 if (state.simSeconds >= 3600) {
@@ -59,6 +74,12 @@ int main(void) {
         }
         count++;
     }
+
+    std::cout << "Maximum values for sim state:"
+              << "\nPole Angle (rads): " << maxPoleAngle
+              << "\nPole Angle V: " << maxPoleAngleV
+              << "\nCart Pos: " << maxCartPos
+              << "\nCart V: " << maxCartV << std::endl;
 
     return 0;
 }

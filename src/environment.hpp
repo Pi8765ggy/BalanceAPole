@@ -9,8 +9,17 @@ typedef enum action {
     RIGHT = 1
 } Action;
 
+typedef struct normalizedstate {
+    double poleAngle;
+    double poleAngleV;
+    double cartPos;
+    double cartV;
+    double simSeconds;
+} NormalizedState;
+
 typedef struct stepresult {
-    SimState state;
+    SimState physicsState;
+    NormalizedState normState;
     double reward;
     bool done = false;
 } StepResult;
@@ -28,5 +37,5 @@ class Environment {
 
     public:
         StepResult step(Action);
-        SimState resetSim();
+        NormalizedState resetSim();
 };

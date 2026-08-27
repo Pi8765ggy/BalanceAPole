@@ -11,10 +11,9 @@ class SimpleAgent {
         double w1, w2, w3, w4;
     public:
         double fitness;
-        int cycles;
         SimpleAgent mutate();
         void weight(double, double, double, double);
-        Action decide(SimState) const;
+        Action decide(NormalizedState) const;
         void randomize();
         void read_weights();
 };

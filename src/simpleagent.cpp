@@ -1,4 +1,5 @@
 #include "simpleagent.hpp"
+#include "environment.hpp"
 #include <random>
 #include <iostream>
 
@@ -6,7 +7,7 @@ std::random_device SimpleAgent::rd;
 std::mt19937 SimpleAgent::gen(SimpleAgent::rd());
 std::uniform_real_distribution<double> SimpleAgent::dist(-10, 10);
 
-Action SimpleAgent::decide(SimState state) const {
+Action SimpleAgent::decide(NormalizedState state) const {
     double score = state.poleAngle * w1 +
                    state.poleAngleV * w2 +
                    state.cartPos * w3 +
