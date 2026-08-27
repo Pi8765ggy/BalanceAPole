@@ -31,3 +31,10 @@ void SimpleAgent::randomize() {
 void SimpleAgent::read_weights() {
     std::cout << "w1: " << w1 << " w2: " << w2 << " w3: " << w3 << " w4: " << w4 << std::endl;
 }
+
+void SimpleAgent::weight(double i1, double i2, double i3, double i4) {
+    w1 = i1;
+    w2 = i2;
+    w3 = i3;
+    w4 = i4;
+}

@@ -28,9 +28,9 @@ class Environment {
     private:
         std::random_device rd;
         std::mt19937 gen{rd()};
-        std::uniform_real_distribution<double> angleDist{-0.2, 0.2};
+        std::uniform_real_distribution<double> angleDist{-0.4, 0.4};
 
-        static constexpr float dt = (float) 1 / 60;
+        float dt = (float) 1 / 60;
         static constexpr int MAX_FORCE = 15;
 
         Simulation sim;
@@ -38,4 +38,5 @@ class Environment {
     public:
         StepResult step(Action);
         NormalizedState resetSim();
+        void deltatime(float);
 };

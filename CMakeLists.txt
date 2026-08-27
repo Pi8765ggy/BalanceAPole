@@ -5,7 +5,7 @@ project(BAP LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-# find_package(SFML 3 REQUIRED COMPONENTS Graphics Window System)
+find_package(SFML 3 REQUIRED COMPONENTS Graphics Window System)
 
 add_executable(bap
     src/main.cpp
@@ -14,4 +14,11 @@ add_executable(bap
     src/simpleagent.cpp
 )
 
-# target_link_libraries(bap PRIVATE SFML::Graphics)
+add_executable(simulate
+    src/visualize.cpp
+    src/simulation.cpp
+    src/environment.cpp
+    src/simpleagent.cpp
+)
+
+target_link_libraries(simulate PRIVATE SFML::Graphics)

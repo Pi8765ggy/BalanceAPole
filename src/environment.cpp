@@ -51,3 +51,7 @@ NormalizedState Environment::resetSim() {
     sim.reset(randomAngle);
     return normalize(sim.getState());
 }
+
+void Environment::deltatime(float f) {
+    dt = f;
+}

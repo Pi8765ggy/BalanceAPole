@@ -13,7 +13,7 @@ class Simulation {
         SimState state;
         // Physics parameters (all in SI units)
         static constexpr double CART_MASS = 2;
-        static constexpr double POLE_MASS = 0.3;
+        static constexpr double POLE_MASS = 1;
         static constexpr double POLE_LEN = 2;
         static constexpr double POLE_HALF_LEN = POLE_LEN / 2;
         static constexpr double GRAV_ACCEL = 9.81;
