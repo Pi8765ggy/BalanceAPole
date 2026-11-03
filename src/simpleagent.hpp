@@ -10,7 +10,7 @@ class SimpleAgent {
         static std::uniform_real_distribution<double> dist;
         double w1, w2, w3, w4;
     public:
-        double fitness;
+        double fitness = 0;
         SimpleAgent mutate();
         void weight(double, double, double, double);
         Action decide(NormalizedState) const;
